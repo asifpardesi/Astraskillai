@@ -8,9 +8,10 @@ const coursesData = [
     icon: '🛍️',
     description: 'Sell handmade & digital products on Etsy and earn in dollars.',
     duration: '2 months',
-    days: '5 days/week',
+    days: '3 classes/week (24 classes)',
     fee: 'Rs 30,000',
     popular: true,
+    syllabus: '/syllabus/etsy.pdf',
     highlights: [
       'Store creation & verification in Pakistan',
       'High-profit digital products (printables, templates)',
@@ -19,20 +20,21 @@ const coursesData = [
     ]
   },
   {
-    id: 'AI Automation',
-    name: 'AI Automation',
-    tagline: 'Future-Proof Tech & Freelance Agency',
-    icon: '🤖',
-    description: 'Automate tasks and build AI-powered services for clients.',
+    id: 'YouTube Automation',
+    name: 'YouTube Automation',
+    tagline: 'Faceless Channels & AdSense Income',
+    icon: '🎬',
+    description: 'Build and monetize faceless YouTube channels using AI tools.',
     duration: '2 months',
-    days: '5 days/week',
+    days: '3 classes/week (24 classes)',
     fee: 'Rs 30,000',
     popular: false,
+    syllabus: '/syllabus/youtube-automation.pdf',
     highlights: [
-      'No-code workflow automation (Make / Zapier)',
-      'AI chatbot development & prompt engineering',
-      'Client acquisition & high-ticket outreach',
-      'Automating business operations for US/UK clients'
+      'Profitable niche & viral topic research',
+      'AI scriptwriting, voiceovers & visuals',
+      'CapCut editing, Shorts & high-CTR thumbnails',
+      'YouTube SEO, monetization & AdSense payout setup'
     ]
   },
   {
@@ -42,9 +44,10 @@ const coursesData = [
     icon: '📦',
     description: 'Start and grow your own online store across Pakistan.',
     duration: '2 months',
-    days: '5 days/week',
+    days: '3 classes/week (24 classes)',
     fee: 'Rs 30,000',
     popular: false,
+    syllabus: '/syllabus/local-ecommerce.pdf',
     highlights: [
       'Shopify store setup & conversion optimization',
       'Winning product sourcing (Lahore/Karachi markets)',
@@ -112,6 +115,15 @@ export default function Courses({ onSelectCourse }) {
               >
                 Enroll in {course.name}
               </button>
+              <a
+                href={course.syllabus}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline btn-block course-syllabus-btn"
+                style={{ marginTop: '10px', textAlign: 'center' }}
+              >
+                📄 Download Course Module
+              </a>
             </div>
           ))}
         </div>

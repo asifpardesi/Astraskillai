@@ -4,20 +4,17 @@ export default function EnrollForm({ selectedCourse, isModal = false, onCloseMod
   // Configurable payment credentials (can be updated by user)
   const paymentDetails = {
     jazzcash: {
-      title: 'JazzCash Mobile Account',
-      number: '0300-1234567',
-      name: 'AstraSkill AI'
-    },
-    easypaisa: {
-      title: 'EasyPaisa Mobile Account',
-      number: '0345-1234567',
-      name: 'AstraSkill AI'
+      title: 'JazzCash / Raast QR',
+      tillId: '984892435',
+      name: 'MUHAMMAD Shop',
+      qr: '/jazzcash-qr.png'
     },
     bank: {
-      bankName: 'Meezan Bank / Bank Al Habib',
-      title: 'AstraSkill AI Training Institute',
-      accountNumber: '02010108928374',
-      iban: 'PK45MEZN0002010108928374'
+      bankName: 'Faysal Bank',
+      title: 'Muhammad Arshad',
+      accountNumber: '0149101000005477',
+      iban: 'PK87FAYS0149101000005477',
+      logo: '/faysal-bank-logo.png'
     },
     whatsappNumber: '923141498082' // Enter WhatsApp number with country code (92...)
   }
@@ -323,7 +320,7 @@ export default function EnrollForm({ selectedCourse, isModal = false, onCloseMod
                   >
                     <option value="">-- Choose Your Course --</option>
                     <option value="Etsy">Etsy (2 Months • Rs 30,000)</option>
-                    <option value="AI Automation">AI Automation (2 Months • Rs 30,000)</option>
+                    <option value="YouTube Automation">YouTube Automation (2 Months • Rs 30,000)</option>
                     <option value="Local E-commerce">Local E-commerce (2 Months • Rs 30,000)</option>
                   </select>
                   {errors.course && <span className="error-text">{errors.course}</span>}
@@ -355,54 +352,68 @@ export default function EnrollForm({ selectedCourse, isModal = false, onCloseMod
                 </p>
 
                 <div className="payment-channels-grid">
-                  {/* JazzCash Box */}
+                  {/* JazzCash QR Box */}
                   <div className="payment-option-box">
                     <div className="channel-header">
-                      <span className="channel-badge jz-badge">JazzCash</span>
+                      <span className="channel-badge jz-badge">JazzCash QR</span>
                       <button 
                         type="button" 
                         className="copy-btn"
-                        onClick={() => copyToClipboard(paymentDetails.jazzcash.number, 'jz')}
+                        onClick={() => copyToClipboard(paymentDetails.jazzcash.tillId, 'jz')}
                       >
-                        {copiedKey === 'jz' ? 'Copied ✓' : 'Copy Number'}
+                        {copiedKey === 'jz' ? 'Copied ✓' : 'Copy Till ID'}
                       </button>
                     </div>
-                    <div className="channel-number">{paymentDetails.jazzcash.number}</div>
-                    <div className="channel-title">Account Title: <strong>{paymentDetails.jazzcash.name}</strong></div>
-                  </div>
-
-                  {/* EasyPaisa Box */}
-                  <div className="payment-option-box">
-                    <div className="channel-header">
-                      <span className="channel-badge ep-badge">EasyPaisa</span>
-                      <button 
-                        type="button" 
-                        className="copy-btn"
-                        onClick={() => copyToClipboard(paymentDetails.easypaisa.number, 'ep')}
-                      >
-                        {copiedKey === 'ep' ? 'Copied ✓' : 'Copy Number'}
-                      </button>
-                    </div>
-                    <div className="channel-number">{paymentDetails.easypaisa.number}</div>
-                    <div className="channel-title">Account Title: <strong>{paymentDetails.easypaisa.name}</strong></div>
+                    <img
+                      src={paymentDetails.jazzcash.qr}
+                      alt="JazzCash QR code - scan to pay"
+                      style={{ width: '100%', maxWidth: '260px', display: 'block', margin: '8px auto', borderRadius: '12px' }}
+                    />
+                    <div className="channel-number">Till ID: {paymentDetails.jazzcash.tillId}</div>
+                    <div className="channel-title">Account: <strong>{paymentDetails.jazzcash.name}</strong></div>
+                    <div className="channel-sub">Or dial <code>*786*10#</code> and enter the Till ID</div>
+                    <a
+                      href={paymentDetails.jazzcash.qr}
+                      download="AstraSkillAI-JazzCash-QR.png"
+                      className="copy-btn"
+                      style={{ display: 'inline-block', marginTop: '8px', textDecoration: 'none' }}
+                    >
+                      ⬇ Download QR
+                    </a>
                   </div>
 
                   {/* Bank Transfer Box */}
-                  <div className="payment-option-box full-width">
+                  <div className="payment-option-box">
                     <div className="channel-header">
                       <span className="channel-badge bank-badge">Bank Transfer</span>
                       <button 
                         type="button" 
                         className="copy-btn"
-                        onClick={() => copyToClipboard(paymentDetails.bank.iban, 'bank')}
+                        onClick={() => copyToClipboard(paymentDetails.bank.accountNumber, 'bank')}
                       >
-                        {copiedKey === 'bank' ? 'Copied ✓' : 'Copy IBAN'}
+                        {copiedKey === 'bank' ? 'Copied ✓' : 'Copy Account No.'}
                       </button>
                     </div>
-                    <div className="channel-title">Bank: <strong>{paymentDetails.bank.bankName}</strong></div>
-                    <div className="channel-title">Title: <strong>{paymentDetails.bank.title}</strong></div>
-                    <div className="channel-sub">Account: <code>{paymentDetails.bank.accountNumber}</code></div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '8px 0' }}>
+                      <img
+                        src={paymentDetails.bank.logo}
+                        alt="Faysal Bank logo"
+                        style={{ height: '72px', background: '#fff', borderRadius: '8px' }}
+                        onError={(e) => { e.currentTarget.style.display = 'none' }}
+                      />
+                      <strong style={{ fontSize: '1.05rem' }}>{paymentDetails.bank.bankName}</strong>
+                    </div>
+                    <div className="channel-title">Account Title: <strong>{paymentDetails.bank.title}</strong></div>
+                    <div className="channel-number">{paymentDetails.bank.accountNumber}</div>
                     <div className="channel-sub">IBAN: <code>{paymentDetails.bank.iban}</code></div>
+                    <button
+                      type="button"
+                      className="copy-btn"
+                      style={{ marginTop: '8px' }}
+                      onClick={() => copyToClipboard(paymentDetails.bank.iban, 'iban')}
+                    >
+                      {copiedKey === 'iban' ? 'Copied ✓' : 'Copy IBAN'}
+                    </button>
                   </div>
                 </div>
 
@@ -419,8 +430,7 @@ export default function EnrollForm({ selectedCourse, isModal = false, onCloseMod
                       onChange={handleInputChange}
                     >
                       <option value="JazzCash">JazzCash</option>
-                      <option value="EasyPaisa">EasyPaisa</option>
-                      <option value="Bank Transfer">Bank Transfer (Meezan/Bank Al Habib)</option>
+                      <option value="Bank Transfer">Bank Transfer (Faysal Bank)</option>
                     </select>
                   </div>
 

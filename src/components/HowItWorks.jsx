@@ -4,7 +4,7 @@ const steps = [
   {
     stepNumber: '01',
     title: 'Fill the Form & Pay',
-    desc: 'Select your preferred course, enter your contact details, and transfer the course fee (Rs 30,000) via JazzCash, EasyPaisa, or Bank Transfer.',
+    desc: 'Select your preferred course, enter your contact details, and transfer the course fee (Rs 30,000) via JazzCash QR or Bank Transfer.',
     icon: '📝'
   },
   {

@@ -1750,3 +1750,10 @@ button, input, select, textarea {
   .wa-chat-btn { padding: 14px; right: 14px; bottom: 14px; }
   .wa-chat-btn span { display: none; }
 }
+
+.course-syllabus-btn {
+  box-sizing: border-box;
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  white-space: normal;
+}
